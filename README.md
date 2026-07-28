@@ -1,26 +1,31 @@
-# HEROS
-Hierarchical Semantic Forest with Hyperbolic Multi-view Salience-aware Aggregation Network for Text-3D Heritage Retrieval
+# HEROS: Hierarchical Semantic Forest with Hyperbolic Multi-view Salience-aware Aggregation Network for Text-3D Heritage Retrieval
 
-Introduction
+<!-- Add the final author list here. -->
+
+[![Paper](https://img.shields.io/badge/Paper-Coming%20Soon-b31b1b.svg)](#)
+
+![Model Architecture](framework.png)
+
+## Introduction
 
 With the rapid growth of 3D cultural heritage assets, text-3D retrieval has attracted increasing attention. However, existing methods still face two major limitations: insufficient modeling of heterogeneous semantic hierarchies and inadequate discrimination of local semantic salience. A single embedding space may over-couple different category, part, attribute, and decorative hierarchies, while indiscriminate aggregation can introduce weak or redundant local features into the global representation.
 
-To address these limitations, we introduce HEROS, a hierarchical semantic forest framework for fine-grained text-3D heritage retrieval. HEROS decomposes text and 3D representations into multiple semantic branches and maps them into a set of relatively independent Lorentz trees. These complementary Lorentz subspaces reduce semantic coupling and provide sufficient geometric capacity for heterogeneous tree-like hierarchies.
+To address these limitations, we introduce **HEROS**, a hierarchical semantic forest framework for fine-grained text-3D heritage retrieval. HEROS decomposes text and 3D representations into multiple semantic branches and maps them into a set of relatively independent Lorentz trees. These complementary Lorentz subspaces reduce semantic coupling and provide sufficient geometric capacity for heterogeneous tree-like hierarchies.
 
 HEROS further estimates local salience from multiple complementary views, including radial specificity, intra-modal consistency, and cross-modal relevance. The resulting salience scores guide local-to-global aggregation, allowing discriminative local features to contribute more strongly while suppressing less informative regions.
 
 For geometric optimization, HEROS applies Lorentzian distance to global-to-global matching and exterior-angle constraints to local-to-global alignment. This relation-specific design preserves hierarchical depth while avoiding excessive alignment between nodes from different semantic levels. The framework supports both text-to-3D and 3D-to-text retrieval.
 
-Download data
+## Download data
 
 HEROS is evaluated on the T3DR-HIT benchmarks.
 
-Download T3DR-HIT v2: Click here to download
-
-Setup: After downloading, unzip the dataset and place the Elephant folder under ./data/.
+- Download T3DR-HIT v2: [Click here to download](https://pan.baidu.com/s/1Moa2hHpj9g2y76h9Gb2qMw?pwd=bstd)
+- Setup: After downloading, unzip the dataset and place the `Elephant` folder under `./data/`.
 
 The training and inference scripts expect the following pre-extracted features:
 
+```text
 feature/
 └── Elephant/
     ├── train/
@@ -35,35 +40,43 @@ feature/
 save/
 ├── Elephant_link_train.json
 └── Elephant_link_test.json
+```
 
-Requirements
+## Requirements
 
+```bash
 pip install -r requirements.txt
+```
 
-Train
+## Train
 
 The training process consists of two main steps: feature extraction and retrieval-model training.
 
-Step 1: Feature Extraction
+### Step 1: Feature Extraction
 
 First, preprocess the raw text and point-cloud data into CLIP and DGCNN feature files. The preprocessing pipeline should generate the feature and link files listed above.
 
 An example command is:
 
+```bash
 python get_feature_link_Elephant.py \
     --base_data_dir ./data/Elephant \
     --pc_model DGCNN \
     --txt_model CLIP \
     --num_points 10000
+```
 
-Step 2: Training the Retrieval Model
+### Step 2: Training the Retrieval Model
 
-Before running the provided shell script, update GPU_ID, PROJECT_DIR, and PYTHON_BIN in run_HEROS.sh according to your environment.
+Before running the provided shell script, update `GPU_ID`, `PROJECT_DIR`, and `PYTHON_BIN` in `run_HEROS.sh` according to your environment.
 
+```bash
 bash run_HEROS.sh
+```
 
 Alternatively, run the training script directly:
 
+```bash
 python train_rsum.py \
     --exp_name ele_HEROS_epoch15 \
     --save_model_path ./best_model/ele_HEROS_epoch15/best_ele_HEROS_epoch15.pth \
@@ -95,19 +108,25 @@ python train_rsum.py \
     --lambda_reliability_cross 0.5 \
     --outward_q 2.0 \
     --product_metric l1
+```
 
 The model with the best bidirectional RSum is saved as:
 
+```text
 best_model/<EXP_NAME>/best_<EXP_NAME>_total_rsum.pth
+```
 
-Inference
+## Inference
 
-Before running the provided shell script, update GPU_ID, PROJECT_DIR, PYTHON_BIN, and EXP_NAME in run_infer_HEROS.sh.
+Before running the provided shell script, update `GPU_ID`, `PROJECT_DIR`, `PYTHON_BIN`, and `EXP_NAME` in `run_infer_HEROS.sh`.
 
+```bash
 bash run_infer_HEROS.sh
+```
 
 Alternatively, evaluate a trained model directly:
 
+```bash
 python inference.py \
     --best_model_path ./best_model/ele_HEROS_epoch15/best_ele_HEROS_epoch15_total_rsum.pth \
     --test_txt_path ./feature/Elephant/test/txt_features_CLIP.pt \
@@ -131,5 +150,6 @@ python inference.py \
     --lambda_reliability_intra 1.0 \
     --lambda_reliability_cross 0.5 \
     --outward_q 2.0
+```
 
 The evaluation reports bidirectional retrieval performance using Recall@1, Recall@5, Recall@10, and RSum.
