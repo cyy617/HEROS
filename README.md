@@ -20,7 +20,7 @@ For geometric optimization, HEROS applies Lorentzian distance to global-to-globa
 
 HEROS is evaluated on the T3DR-HIT benchmarks.
 
-- Download T3DR-HIT v2: [Click here to download](https://pan.baidu.com/s/1Moa2hHpj9g2y76h9Gb2qMw?pwd=bstd)
+- Download T3DR-HIT v2: Update later
 - Setup: After downloading, unzip the dataset and place the `Elephant` folder under `./data/`.
 
 The training and inference scripts expect the following pre-extracted features:
