@@ -8,13 +8,13 @@
 
 ## Introduction
 
-With the rapid growth of 3D cultural heritage assets, text-3D retrieval has attracted increasing attention. However, existing methods still face two major limitations: insufficient modeling of heterogeneous semantic hierarchies and inadequate discrimination of local semantic salience. A single embedding space may over-couple different category, part, attribute, and decorative hierarchies, while indiscriminate aggregation can introduce weak or redundant local features into the global representation.
+With increasing attention to cultural heritage preservation, text-3D retrieval for cultural relics scenarios has become increasingly important. Prior Euclidean methods suffer from embedding crowding under polynomial volume, motivating hyperbolic Lorentz spaces whose exponential capacity naturally accommodates tree-like hierarchies. 
 
-To address these limitations, we introduce **HEROS**, a hierarchical semantic forest framework for fine-grained text-3D heritage retrieval. HEROS decomposes text and 3D representations into multiple semantic branches and maps them into a set of relatively independent Lorentz trees. These complementary Lorentz subspaces reduce semantic coupling and provide sufficient geometric capacity for heterogeneous tree-like hierarchies.
+However, existing hyperbolic methods still face several major challenges. First, they struggle to represent complex heterogeneous hierarchies within a single Lorentz space, and uniformly distance-based optimizations may over-align cross-hierarchy nodes and flatten hierarchical structures. Second, they fail to adequately discriminate local semantic salience, which introduces redundant and noisy local features into global representations. 
 
-HEROS further estimates local salience from multiple complementary views, including radial specificity, intra-modal consistency, and cross-modal relevance. The resulting salience scores guide local-to-global aggregation, allowing discriminative local features to contribute more strongly while suppressing less informative regions.
-
-For geometric optimization, HEROS applies Lorentzian distance to global-to-global matching and exterior-angle constraints to local-to-global alignment. This relation-specific design preserves hierarchical depth while avoiding excessive alignment between nodes from different semantic levels. The framework supports both text-to-3D and 3D-to-text retrieval.
+To address these issues, we propose a hierarchical semantic forest with hyperbolic multi-view salience-aware aggregation (HEROS) network for text-3D retrieval. HEROS splits textual and 3D features into multiple semantic branches and maps them into a set of Lorentz semantic trees, allowing different hierarchical relations to be modeled in relatively independent hyperbolic subspaces and alleviating semantic coupling. 
+In addition, we introduce a multi-view salience-aware aggregation, which assesses local salience from local specificity, intra-modality consistency and cross-modality relevance. 
+Moreover, to prevent over-minimization of Lorentzian distance from breaking hierarchies, we develop a relation-specific optimizer by tailoring the metric for different semantic relations. Experiments on T3DR-HIT v1 and v2 show that HEROS consistently outperforms representative baselines, demonstrating its effectiveness for text-3D heritage retrieval.
 
 ## Download data
 
