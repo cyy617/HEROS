@@ -9,7 +9,7 @@ TRAIN_SCRIPT="train_rsum.py"
 
 cd "${PROJECT_DIR}"
 
-mkdir -p logs
+mkdir -p logs_new
 mkdir -p "best_model/${EXP_NAME}"
 mkdir -p "checkpoint/${EXP_NAME}"
 
@@ -28,7 +28,7 @@ setsid env CUDA_VISIBLE_DEVICES=${GPU_ID} PYTHONUNBUFFERED=1 "${PYTHON_BIN}" "${
   --d_txt 512 \
   --d_pcd 512 \
   --d_model 512 \
-  --batch_size 152 \
+  --batch_size 128 \
   --num_epochs 15 \
   --warmup_ratio 0.1 \
   --nhead 64 \
@@ -56,6 +56,7 @@ setsid env CUDA_VISIBLE_DEVICES=${GPU_ID} PYTHONUNBUFFERED=1 "${PYTHON_BIN}" "${
   --loss_temp 0.07 \
   --loss_global_local_temp 0.07 \
   --outward_q 2.0 \
+  --product_metric l1 \
   > "logs_new/${EXP_NAME}.log" \
   2> "logs_new/${EXP_NAME}.err" &
 
@@ -63,7 +64,7 @@ PID=$!
 echo "Started ${EXP_NAME}"
 echo "GPU: ${GPU_ID}"
 echo "PID: ${PID}"
-echo "stdout: logs/${EXP_NAME}.log"
-echo "stderr: logs/${EXP_NAME}.err"
+echo "stdout: logs_new/${EXP_NAME}.log"
+echo "stderr: logs_new/${EXP_NAME}.err"
 echo "best model dir: best_model/${EXP_NAME}"
 echo "checkpoint: checkpoint/${EXP_NAME}/ckpt_${EXP_NAME}.pth"

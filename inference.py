@@ -6,7 +6,7 @@ from typing import Optional
 import torch
 import time
 
-from model import RetrievalModel
+from model_metric_ablation import RetrievalModel
 from recall import evaluation
 
 
@@ -141,6 +141,7 @@ def parse_command_line():
     parser.add_argument("--lambda_reliability_intra", type=float, default=1.0)
     parser.add_argument("--lambda_reliability_cross", type=float, default=1.0)
     parser.add_argument("--outward_q", type=float, default=1.0)
+    parser.add_argument("--product_metric", type=str, default="l1", choices=["l1", "l2", "min", "max"])
 
     args = parser.parse_args()
 
@@ -184,6 +185,7 @@ def build_model(args):
         lambda_reliability_intra=args.lambda_reliability_intra,
         lambda_reliability_cross=args.lambda_reliability_cross,
         outward_q=args.outward_q,
+        product_metric=args.product_metric,
     ).to(device)
 
     print(

@@ -92,7 +92,7 @@ python train_rsum.py \
     --d_txt 512 \
     --d_pcd 512 \
     --d_model 512 \
-    --batch_size 152 \
+    --batch_size 128 \
     --num_epochs 15 \
     --learning_rate 0.001 \
     --warmup_ratio 0.1 \
@@ -100,6 +100,15 @@ python train_rsum.py \
     --num_layers 6 \
     --dropout 0.1 \
     --hyperbolic_c 1.0 \
+    --loss_temp 0.07 \
+    --loss_lambda 0.2 \
+    --loss_global_local_lambda 0.5 \
+    --loss_intra_lambda 0.5 \
+    --loss_rel_lambda 0.5 \
+    --loss_entail_alpha 0.1 \
+    --loss_eta_inter 1.0 \
+    --loss_eta_intra 1.2 \
+    --loss_global_local_temp 0.07 \
     --num_factors 32 \
     --tau_anchor 0.5 \
     --sigma_radial 1.0 \
@@ -109,6 +118,9 @@ python train_rsum.py \
     --outward_q 2.0 \
     --product_metric l1
 ```
+
+This example uses L1 fusion. The historical 280.96 RSum checkpoint was trained
+with L2 fusion, so this L1 command does not reproduce that checkpoint's score.
 
 The model with the best bidirectional RSum is saved as:
 
@@ -143,13 +155,23 @@ python inference.py \
     --num_layers 6 \
     --dropout 0.1 \
     --hyperbolic_c 1.0 \
+    --loss_temp 0.07 \
+    --loss_lambda 0.2 \
+    --loss_global_local_lambda 0.5 \
+    --loss_intra_lambda 0.5 \
+    --loss_rel_lambda 0.5 \
+    --loss_entail_alpha 0.1 \
+    --loss_eta_inter 1.0 \
+    --loss_eta_intra 1.2 \
+    --loss_global_local_temp 0.07 \
     --num_factors 32 \
     --tau_anchor 0.5 \
     --sigma_radial 1.0 \
     --lambda_radial 1.0 \
     --lambda_reliability_intra 1.0 \
     --lambda_reliability_cross 0.5 \
-    --outward_q 2.0
+    --outward_q 2.0 \
+    --product_metric l1
 ```
 
 The evaluation reports bidirectional retrieval performance using Recall@1, Recall@5, Recall@10, and RSum.

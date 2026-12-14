@@ -15,7 +15,7 @@ BEST_MODEL="${PROJECT_DIR}/best_model/${EXP_NAME}/best_${EXP_NAME}_total_rsum.pt
 
 cd "${PROJECT_DIR}"
 
-mkdir -p logs
+mkdir -p logs_infer
 
 LOG_PREFIX="logs_infer/infer_${EXP_NAME}_total_rsum"
 
@@ -59,6 +59,7 @@ setsid env CUDA_VISIBLE_DEVICES=${GPU_ID} PYTHONUNBUFFERED=1 \
   --lambda_reliability_intra 1.0 \
   --lambda_reliability_cross 0.5 \
   --outward_q 2.0 \
+  --product_metric l1 \
   > "${LOG_PREFIX}.log" \
   2> "${LOG_PREFIX}.err" &
 
