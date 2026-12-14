@@ -14,14 +14,12 @@ However, existing hyperbolic methods still face several major challenges. First,
 
 To address these issues, we propose a hierarchical semantic forest with hyperbolic multi-view salience-aware aggregation (HEROS) network for text-3D retrieval. HEROS splits textual and 3D features into multiple semantic branches and maps them into a set of Lorentz semantic trees, allowing different hierarchical relations to be modeled in relatively independent hyperbolic subspaces and alleviating semantic coupling. 
 In addition, we introduce a multi-view salience-aware aggregation, which assesses local salience from local specificity, intra-modality consistency and cross-modality relevance. 
-Moreover, to prevent over-minimization of Lorentzian distance from breaking hierarchies, we develop a relation-specific optimizer by tailoring the metric for different semantic relations. Experiments on T3DR-HIT v1 and v2 show that HEROS consistently outperforms representative baselines, demonstrating its effectiveness for text-3D heritage retrieval.
+Moreover, to prevent over-minimization of Lorentzian distance from breaking hierarchies, we develop a relation-specific optimizer by tailoring the metric for different semantic relations. Experiments show that HEROS consistently outperforms representative baselines, demonstrating its effectiveness for text-3D heritage retrieval.
 
 ## Download data
 
-HEROS is evaluated on the T3DR-HIT benchmarks.
-
-- Download T3DR-HIT v2: Update later
-- Setup: After downloading, unzip the dataset and place the `Elephant` folder under `./data/`.
+- **Elephant data**: [Download from Baidu Pan](https://pan.baidu.com/s/1-o2vL31edNENh8lVUKQ0nA?pwd=kc6w) (extraction code: `kc6w`).
+- **Setup**: After downloading, please unzip and place the contents (`Elephant` folder) into the `./data/` directory.
 
 The training and inference scripts expect the following pre-extracted features:
 
@@ -119,8 +117,9 @@ python train_rsum.py \
     --product_metric l1
 ```
 
-This example uses L1 fusion. The historical 280.96 RSum checkpoint was trained
-with L2 fusion, so this L1 command does not reproduce that checkpoint's score.
+The model uses the mean of the K tree-wise Lorentz distances and exterior angles.
+The historical 280.96 RSum checkpoint used L2 fusion, so this command does not
+reproduce that checkpoint's score.
 
 The model with the best bidirectional RSum is saved as:
 

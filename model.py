@@ -87,14 +87,14 @@ class LorentzGeometryMixin:
 
     def product_distance(self, x: torch.Tensor, y: torch.Tensor, c: torch.Tensor) -> torch.Tensor:
         """
-        l1-product hyperbolic distance.
+        Mean Lorentz distance across semantic trees.
 
         Args:
             x, y: [..., K, d_h + 1]
         Returns:
             dist: [...]
         """
-        return self.lorentz_distance(x, y, c).sum(dim=-1)
+        return self.lorentz_distance(x, y, c).mean(dim=-1)
 
     def product_exterior_angle(self, abstract_x: torch.Tensor, concrete_y: torch.Tensor, c: torch.Tensor) -> torch.Tensor:
         """
@@ -110,10 +110,10 @@ class LorentzGeometryMixin:
     def product_angle_score(self, abstract_x: torch.Tensor, concrete_y: torch.Tensor, c: torch.Tensor) -> torch.Tensor:
         """
         Angular local-to-global similarity:
-            mean_k cos(ext(x^(k), y^(k))).
+            cos(mean_k ext(x^(k), y^(k))).
         """
         angle = self.product_exterior_angle(abstract_x, concrete_y, c)
-        return torch.cos(angle).mean(dim=-1)
+        return torch.cos(angle.mean(dim=-1))
 
 
 class SelfAttentionEncoder(nn.Module):
